@@ -18,9 +18,17 @@ const baseOptions = {
 export default defineConfig({
   main: {
     ...baseOptions,
+    build: {
+      rollupOptions: {
+        external: ['crypto', 'fs', 'path', 'os', 'util'],
+      },
+    },
   },
   renderer: {
     ...baseOptions,
     plugins: [ViteYaml(), renderer()],
+    optimizeDeps: {
+      exclude: ['fs', 'path', 'os', 'crypto', 'util'],
+    },
   },
 });
